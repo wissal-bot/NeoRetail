@@ -1,0 +1,1 @@
+select customer_id, cast(event_ts as date) as day, count(*) as events, count(*) filter (where event_type='purchase') as purchases from {{ ref('stg_clickstream') }} group by 1,2

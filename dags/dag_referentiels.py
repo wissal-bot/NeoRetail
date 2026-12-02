@@ -14,7 +14,7 @@ from airflow.sdk import dag, task
 MINIO_ENDPOINT = os.getenv("MINIO_ENDPOINT", "http://minio:9000")
 MINIO_ACCESS_KEY = os.getenv("MINIO_ROOT_USER", "neoretail")
 MINIO_SECRET_KEY = os.getenv("MINIO_ROOT_PASSWORD", "change_me")
-BUCKET = "neoretail"
+BUCKET = "bronze"
 RAW_PATH = "/opt/airflow/raw"
 
 
@@ -34,14 +34,14 @@ def _sha256(val: str) -> str:
 
 
 def _write_parquet(df: pd.DataFrame, s3: s3fs.S3FileSystem, table: str, ds: str) -> None:
-    path = f"{BUCKET}/bronze/{table}/dt={ds}/data.parquet"
+    path = f"{BUCKET}/{table}/dt={ds}/data.parquet"
     arrow_table = pa.Table.from_pandas(df, preserve_index=False)
     with s3.open(path, "wb") as f:
         pq.write_table(arrow_table, f)
 
 
 def _delete_partition(s3: s3fs.S3FileSystem, table: str, ds: str) -> None:
-    partition = f"{BUCKET}/bronze/{table}/dt={ds}"
+    partition = f"{BUCKET}/{table}/dt={ds}"
     if s3.exists(partition):
         s3.rm(partition, recursive=True)
 
@@ -50,7 +50,7 @@ def _delete_partition(s3: s3fs.S3FileSystem, table: str, ds: str) -> None:
     dag_id="dag_referentiels_s1",
     description="S1 — Ingestion batch des référentiels vers Bronze (MinIO)",
     start_date=datetime(2026, 1, 1),
-    schedule="@daily",
+    schedule=None,
     catchup=False,
     tags=["neoretail", "s1", "batch", "referentiels"],
 )

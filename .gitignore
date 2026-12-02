@@ -1,3 +1,24 @@
+# Variables d'environnement
+.env
+.env.*
+!.env.sample
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Fichiers temporaires
+*.log
+.DS_Store
+
+# VS Code
+.vscode/
+
+# Airflow credentials
+infra/airflow-passwords.json
 # Python
 __pycache__/
 *.pyc
@@ -24,3 +45,42 @@ data/raw/*/
 
 # IDE
 .vscode/
+
+/data/staging/
+/data/*.duckdb*
+/data/mlruns/
+/data/forecast.csv
+/data/quality.json
+
+/raw/
+/cdc/
+/stream/
+/data/raw_test/
+/data/raw_test_stock/
+
+/data/*.db*
+/data/catalog.json
+/data/ge_results.json
+/data/future.csv
+/dbt/target/
+/dbt/logs/
+/mlruns/
+/mlartifacts/
+
+/data/ge/
+/data/model_uri.txt
+/data/pipeline_seconds.txt
+/data/stock/
+
+# Protection supplementaire
+**/airflow-passwords.json
+**/simple_auth_manager_passwords.json*
+*.pem
+*.key
+*.p12
+*.sqlite
+*.sqlite3
+.ruff_cache/
+dbt/dbt_packages/
+
+/dbt/.user.yml

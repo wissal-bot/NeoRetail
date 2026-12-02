@@ -1,0 +1,8 @@
+name: neoretail
+version: '1.0'
+config-version: 2
+profile: neoretail
+model-paths: [models]
+models:
+  neoretail:
+    +materialized: table

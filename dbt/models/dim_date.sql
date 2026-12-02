@@ -1,0 +1,1 @@
+select distinct cast(sale_ts as date) as day, year(cast(sale_ts as date)) as year, month(cast(sale_ts as date)) as month from {{ ref('stg_pos_sales') }}
