@@ -1,0 +1,6 @@
+neoretail:
+  target: dev
+  outputs:
+    dev: {type: duckdb, path: ../data/neoretail.duckdb, threads: 2}
+    stage: {type: duckdb, path: ../data/stage.duckdb, threads: 2}
+    prod: {type: duckdb, path: ../data/prod.duckdb, threads: 2}

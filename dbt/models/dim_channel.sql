@@ -1,0 +1,1 @@
+select * from (values ('pos'),('web')) as t(channel)

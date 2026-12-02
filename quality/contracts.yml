@@ -1,0 +1,7 @@
+customers: {primary_key: customer_id, required: [customer_id, region, segment]}
+products: {primary_key: product_id, required: [product_id, list_price]}
+stores: {primary_key: store_id, required: [store_id, city]}
+pos_sales: {primary_key: sale_id, required: [sale_id, product_id, quantity, unit_price, sale_ts]}
+returns: {primary_key: return_id, required: [return_id, product_id, return_ts]}
+clickstream: {primary_key: event_id, required: [event_id, event_ts, event_type]}
+stock: {primary_key: [snapshot_date, store_id, product_id], required: [snapshot_date, store_id, product_id, qty_on_hand]}

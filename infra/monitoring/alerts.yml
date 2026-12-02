@@ -1,0 +1,11 @@
+groups:
+  - name: neoretail
+    rules:
+      - alert: PipelineStale
+        expr: neoretail_freshness_seconds > 86400
+        for: 1m
+      - alert: QualityFailure
+        expr: neoretail_quality_failures > 0
+      - alert: ExporterUnavailable
+        expr: up{job="neoretail"} == 0
+        for: 1m

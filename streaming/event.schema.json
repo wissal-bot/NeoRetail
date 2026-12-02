@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "event_id",
+    "event_ts",
+    "event_type",
+    "customer_id"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string"
+    },
+    "event_ts": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "event_type": {
+      "enum": [
+        "view",
+        "cart",
+        "purchase"
+      ]
+    },
+    "customer_id": {
+      "type": "string"
+    },
+    "schema_version": {
+      "const": 1
+    }
+  }
+}
