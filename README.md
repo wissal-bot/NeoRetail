@@ -1,4 +1,4 @@
-# NeoRetail — candidat au rendu
+# NeoRetail
 Plateforme data omnicanale M2 Data Engineer. Données synthétiques reproductibles. Voir `docs/Architecture.pdf` et `docs/VALIDATION_FINALE.md`.
 
 ## Windows : démarrage
